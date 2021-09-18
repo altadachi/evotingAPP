@@ -7,44 +7,48 @@ if (isset($_SESSION['mahasiswa']))
     header ('location:./vote.php');
 }
 
-if (isset($_POST['submit'])) {
+// if (isset($_POST['submit'])) {
 
-    require('include/connection.php');
+//     require('include/connection.php');
 
-    $nim        = $_POST['nim'];
-    $thn        = date('Y');
-    $dpn        = date('Y') + 1;
-    $periode    = $thn.'/'.$dpn;
+//     $nim        = $_POST['nim'];
+//     $thn        = date('Y');
+//     $dpn        = date('Y') + 1;
+//     $periode    = $thn.'/'.$dpn;
 
-    $cek = $con->prepare("SELECT * FROM t_pemilih WHERE nim = ? && periode = ?") or die($con->error);
-    $cek->bind_param('ss', $nim, $periode);
-    $cek->execute();
-    $cek->store_result();
+//     $cek = $con->prepare("SELECT * FROM t_pemilih WHERE nim = ? && periode = ?") or die($con->error);
+//     $cek->bind_param('ss', $nim, $periode);
+//     $cek->execute();
+//     $cek->store_result();
 
-    if ($cek->num_rows() > 0){
-        echo '<script type="text/javascript">alert("Anda sudah memberikan suara");</script>';
-    } else {
-        $sql = $con->prepare("SELECT * FROM t_user WHERE id_user = ? && pemilih = 'Y'") or die($con->error);
+//     if ($cek->num_rows() > 0){
+//         echo '<script type="text/javascript">alert("Anda sudah memberikan suara");</script>';
+//     } else {
+//         $sql = $con->prepare("SELECT * FROM t_user WHERE id_user = ? && pemilih = 'Y'") or die($con->error);
 
-        $sql->bind_param('s', $nim);
-        $sql->execute();
-        $sql->store_result();
+//         $sql->bind_param('s', $nim);
+//         $sql->execute();
+//         $sql->store_result();
 
-        if ($sql->num_rows() > 0) {
-            $sql->bind_result($id, $user, $kelas, $jk, $pemilih);
-            $sql->fetch();
+//         if ($sql->num_rows() > 0) {
+//             $sql->bind_result($id, $user, $kelas, $jk, $pemilih, $passw);
+//             $sql->fetch();
 
-            $_SESSION['mahasiswa'] = $id;
+//             $_SESSION['mahasiswa'] = $id;
 
-            header('location:./vote.php');
+//             header('location:./vote.php');
 
-        } else {
-            echo '<script type="text/javascript">alert("Anda tidak berhak memberikan suara");</script>';
-        }
+//         } else {
+//             echo '<script type="text/javascript">alert("Anda tidak berhak memberikan suara");</script>';
+//         }
 
-    }
+//     }
 
-}
+// }
+
+include('include/functions.php');
+
+Home();
 
 ?>
 
@@ -84,7 +88,7 @@ if (isset($_POST['submit'])) {
             </div>
         </div>
     </div>
-    <script type="text/javascript" src="./assets/js/jquery-2.2.3.min.js"></script>
+    <!-- <script type="text/javascript" src="./assets/js/jquery-2.2.3.min.js"></script>
             <script type="text/javascript" src="./assets/js/jquery-cycle.min.js"></script>
             <script type="text/javascript">
             $(document).ready(function() {
@@ -94,7 +98,7 @@ if (isset($_POST['submit'])) {
                   timeout: 500
             });
             });
-            </script>
+            </script> -->
 
 
 </body>

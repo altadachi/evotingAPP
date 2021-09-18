@@ -10,6 +10,7 @@ if (!isset($_POST['add_kandidat'])) {
    $visi     = $_POST['visi'];
    $misi     = $_POST['misi'];
    $foto     = $_FILES['foto'];
+   $kategori = $_POST['kategori'];
    $thn      = date('Y');
    $dpn      = date('Y') + 1;
    $periode  = $thn.'/'.$dpn;
@@ -36,7 +37,7 @@ if (!isset($_POST['add_kandidat'])) {
          } else {
 
             $extractFile = pathinfo($foto['name']);
-            $dir         = "../assets/img/kandidat/";
+            $dir         = "../../assets/img/kandidat/";
 
 
             $newName = microtime().'.'.$extractFile['extension'];
@@ -46,8 +47,8 @@ if (!isset($_POST['add_kandidat'])) {
 
                include('../../include/connection.php');
 
-               $sql = $con->prepare("INSERT INTO t_kandidat(nama_calon, foto, visi, misi, periode) VALUES(?, ?, ?, ?, ?)") or die($con->error);
-               $sql->bind_param('sssss', $nama, $newName, $visi, $misi, $periode);
+               $sql = $con->prepare("INSERT INTO t_kandidat(nama_calon, foto, kategori, visi, misi, periode) VALUES(?, ?, ?, ?, ?, ?)") or die($con->error);
+               $sql->bind_param('ssssss', $nama, $newName, $kategori, $visi, $misi, $periode);
                $sql->execute();
 
                header('location:../dashboard.php?page=kandidat');

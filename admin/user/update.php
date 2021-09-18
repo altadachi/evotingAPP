@@ -13,8 +13,9 @@ if (!isset($_POST['update'])) {
    $jk   = $_POST['jk'];
    $kls  = $_POST['kelas'];
    $pil  = $_POST['pemilih'];
+   $passw = $_POST['passw'];
 
-   if($nim == '' || $nama == '' || $jk == '' || $kls == '') {
+   if($nim == '' || $nama == '' || $jk == '' || $kls == ''|| $passw == '') {
 
       echo '<script type="text/javascript">alert("Semua form harus terisi");window.history.go(-1);</script>';
 

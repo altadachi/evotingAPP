@@ -9,6 +9,7 @@ if (!isset($_SESSION['id_admin']) || !isset($_POST['update'])) {
 $id   = $_POST['id'];
 $nama = $_POST['nama'];
 $foto = $_FILES['foto'];
+$kategori = $_POST['kategori'];
 $visi = $_POST['visi'];
 $misi = $_POST['misi'];
 $f    = $_POST['f'];
@@ -56,8 +57,8 @@ if ($nama == '' || $visi == '' || $misi == '') {
 
             unlink('../../assets/img/kandidat/'.$f);
 
-            $sql = $con->prepare("UPDATE t_kandidat SET nama_calon = ? , foto = ?, visi = ?, misi = ? WHERE id_kandidat = ?") or die($con->error);
-            $sql->bind_param('sssss', $nama, $newName, $visi, $misi, $id);
+            $sql = $con->prepare("UPDATE t_kandidat SET nama_calon = ? , foto = ?, kategori= ?, visi = ?, misi = ? WHERE id_kandidat = ?") or die($con->error);
+            $sql->bind_param('ssssss', $nama, $newName, $kategori, $visi, $misi, $id);
             $sql->execute();
 
             header('location:../dashboard.php?page=kandidat');
@@ -72,8 +73,8 @@ if ($nama == '' || $visi == '' || $misi == '') {
 
    } else {
 
-      $sql = $con->prepare("UPDATE t_kandidat SET nama_calon = ?, visi = ?, misi = ? WHERE id_kandidat = ?") or die($con->error);
-      $sql->bind_param('ssss', $nama, $visi, $misi, $id);
+      $sql = $con->prepare("UPDATE t_kandidat SET nama_calon = ?, kategori= ?, visi = ?, misi = ? WHERE id_kandidat = ?") or die($con->error);
+      $sql->bind_param('sssss', $nama, $kategori, $visi, $misi, $id);
       $sql->execute();
 
       header('location:../dashboard.php?page=kandidat');

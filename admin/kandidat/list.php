@@ -14,21 +14,23 @@ if (!isset($_SESSION['id_admin'])) {
 </div>
 <hr />
 <div class="row">
-    <div class="col-md-3">
-        <select id="periode" class="form-control">
-            <option value="">-- Pilih Periode--</option>
-            <?php
-            for ($i=16; $i < 30; $i++) {
-               $k = $i + 1;
-               echo '<option value="20'.$i.'/20'.$k.'">Periode 20'.$i.' / 20'.$k.'</option>';
-            }
-            ?>
-        </select>
-    </div>
-    <div style="clear:both"></div>
-    <br />
-    <div class="col-md-12">
-        <div id="data">
-        </div>
-    </div>
+   <div class="col-md-3">
+      <label for="periode"><strong>Periode Pemilihan</strong></label>
+      <select id="periode" class="form-control">
+         <option value="">-- Pilih Periode--</option>
+         <?php
+         for ($i = 21; $i < 40; $i++) {
+            $k = $i + 1;
+            echo '<option value="20' . $i . '/20' . $k . '">Periode 20' . $i . ' / 20' . $k . '</option>';
+         }
+         ?>
+      </select>
+   </div>
+   
+   <div style="clear:both"></div>
+   <br />
+   <div class="col-md-12">
+      <div id="data">
+      </div>
+   </div>
 </div>

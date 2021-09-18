@@ -8,7 +8,7 @@ $sql  = $con->prepare("SELECT * FROM t_kandidat WHERE id_kandidat = ?") or die($
 $sql->bind_param('i', $id);
 $sql->execute();
 $sql->store_result();
-$sql->bind_result($id, $nama, $foto, $visi, $misi, $suara, $periode);
+$sql->bind_result($id, $nama, $foto, $kategori, $visi, $misi, $suara, $periode);
 $sql->fetch();
 ?>
 <h3>Edit Data Kandidat</h3>
@@ -36,6 +36,16 @@ $sql->fetch();
                <div class="col-md-6">
                   <input type="file" class="form-control" name="foto"/>
                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="col-sm-3 control-label">Kategori</label>
+                <div class="col-md-5">
+                    <select id="kategori" name="kategori">
+                        <option value="Calon Ketua BEM">Calon Ketua BEM</option>
+                        <option value="Calon Dosen Terbaik">Calon Dosen Terbaik</option>
+                    </select>
+                </div>
             </div>
 
             <div class="form-group">

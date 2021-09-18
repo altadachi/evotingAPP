@@ -16,10 +16,11 @@ if(!isset($_SESSION['id_admin'])) {
       <table class="table table-striped table-hover">
             <thead>
                   <tr>
-                  <th style="text-align:center;">#</th>
-                  <th style="text-align:center;">Nama Mahasiswa</th>
-                  <th style="text-align:center">Kelas</th>
-                  <th width="130px" style="text-align:center;">Jenis Kelamin</th>
+                  <th style="text-align:left;">#</th>
+                  <th style="text-align:left;">Nama Mahasiswa</th>
+                  <th style="text-align:left">Kelas</th>
+                  <th width="130px" style="text-align:left;">Jenis Kelamin</th>
+                  <th style="text-align:left;">Password Validasi</th>
                   <th width="200px" style="text-align:center;">Opsi</th>
                   </tr>
             </thead>
@@ -44,16 +45,16 @@ if(!isset($_SESSION['id_admin'])) {
                   while($data = mysqli_fetch_array($sql)) {
                         ?>
                         <tr>
-                        <td style="text-align:center;vertical-align:middle;">
+                        <td style="text-align:left;vertical-align:middle;">
                               <?php echo $no++; ?>
                         </td>
                         <td style="padding-left:25px;vertical-align:middle;">
                               <?php echo $data['fullname']; ?>
                         </td>
-                        <td style="text-align:center;vertical-align:middle;">
+                        <td style="text-align:left;vertical-align:middle;">
                               <?php echo $data['nama_kelas']; ?>
                         </td>
-                        <td style="text-align:center;vertical-align:middle;">
+                        <td style="text-align:left;vertical-align:middle;">
                               <?php
                               if($data['jk'] == 'L') {
                                     echo 'Laki - laki';
@@ -61,6 +62,9 @@ if(!isset($_SESSION['id_admin'])) {
                                     echo 'Perempuan';
                               }
                               ?>
+                        </td>
+                        <td style="padding-left:25px;vertical-align:middle;">
+                              <?php echo $data['passw']; ?>
                         </td>
                         <td style="text-align:center;vertical-align:middle;">
                               <a href="?page=user&action=edit&id=<?php echo $data['id_user']; ?>" class="btn btn-warning btn-sm">

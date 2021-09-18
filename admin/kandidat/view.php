@@ -8,7 +8,7 @@ $sql = $con->prepare("SELECT * FROM t_kandidat WHERE id_kandidat = ?") or die($c
 $sql->bind_param('i', $id);
 $sql->execute();
 $sql->store_result();
-$sql->bind_result($id, $nama, $foto, $visi, $misi, $suara, $periode);
+$sql->bind_result($id, $nama, $foto, $kategori, $visi, $misi, $suara, $periode);
 $sql->fetch();
 ?>
 <h3>Detail Kandidat</h3>
@@ -25,6 +25,10 @@ $sql->fetch();
             <tr>
                <td width="150">Nama Kandidat</td>
                <td>: <?php echo $nama; ?></td>
+            </tr>
+            <tr>
+               <td width="150">Nama Kandidat</td>
+               <td>: <?php echo $kategori; ?></td>
             </tr>
             <tr>
                <td>Visi</td>

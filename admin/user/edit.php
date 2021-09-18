@@ -9,7 +9,7 @@ $sql  = $con->prepare("SELECT * FROM t_user WHERE id_user = ?") or die($con->err
 $sql->bind_param('s', $id);
 $sql->execute();
 $sql->store_result();
-$sql->bind_result($id_user, $fullname, $kls, $jk, $pemilih);
+$sql->bind_result($id_user, $fullname, $kls, $jk, $pemilih, $passw);
 $sql->fetch();
 
 ?>
@@ -61,6 +61,13 @@ $sql->fetch();
                             }
                         ?>
                     </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="col-sm-2 control-label">Password Validasi</label>
+                <div class="col-md-8">
+                    <input class="form-control" name="passw" type="text" placeholder="Password Validasi" value="<?php echo $passw; ?>"/>
                 </div>
             </div>
             

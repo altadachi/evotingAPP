@@ -39,7 +39,7 @@
             $sql->bind_param('i', $_GET['id']);
             $sql->execute();
             $sql->store_result();
-            $sql->bind_result($id, $nama, $foto, $visi, $misi, $suara, $periode);
+            $sql->bind_result($id, $nama, $foto, $kategori, $visi, $misi, $suara, $periode);
             $sql->fetch();
             ?>
             <div class="row">
@@ -57,6 +57,7 @@
                            <tr>
                               <td width="200px">Nama Calon</td>
                               <td>: <?php echo $nama; ?></td>
+                              <td>: <?php echo $kategori; ?></td>
                            </tr>
                            <tr>
                               <td>Visi</td>

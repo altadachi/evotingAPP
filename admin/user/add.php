@@ -9,6 +9,7 @@ if(isset($_POST['add_user'])) {
    $nama = $_POST['nama'];
    $jk   = $_POST['jk'];
    $kls  = $_POST['kelas'];
+   $passw = $_POST['passw'];
    //cek nim
    $get_id = $con->prepare("SELECT * FROM t_user WHERE id_user = ?");
    $get_id->bind_param('s', $nim);
@@ -16,7 +17,7 @@ if(isset($_POST['add_user'])) {
    $get_id->store_result();
    $numb = $get_id->num_rows();
    //validasi
-   if($nim == '' || $nama == '' || $jk == '' || $kls == '') {
+   if($nim == '' || $nama == '' || $jk == '' || $kls == '' || $passw == '') {
 
       echo '<script type="text/javascript">alert("Semua form harus terisi");</script>';
 
@@ -30,8 +31,8 @@ if(isset($_POST['add_user'])) {
 
    } else {
 
-      $sql = $con->prepare("INSERT INTO t_user(id_user, fullname, id_kelas, jk) VALUES(?, ?, ?, ?)");
-      $sql->bind_param('ssss', $nim, $nama, $kls, $jk);
+      $sql = $con->prepare("INSERT INTO t_user(id_user, fullname, id_kelas, jk, passw) VALUES(?, ?, ?, ?, ?)");
+      $sql->bind_param('sssss', $nim, $nama, $kls, $jk, $passw);
       $sql->execute();
 
       header('location: ?page=user');
@@ -89,6 +90,13 @@ if(isset($_POST['add_user'])) {
                             }
                         ?>
                     </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="col-sm-2 control-label">Password Validasi</label>
+                <div class="col-md-8">
+                    <input class="form-control" name="passw" type="text" placeholder="Password Validasi"/>
                 </div>
             </div>
 

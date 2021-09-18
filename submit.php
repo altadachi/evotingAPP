@@ -19,8 +19,8 @@ $update->bind_param('is', $suara, $_GET['id']);
 $update->execute();
 
 //simpan data pemilih
-$save = $con->prepare("INSERT INTO t_pemilih(nis, periode) VALUES(?,?)") or die($con->error);
-$save->bind_param('ss', $_SESSION['siswa'], $periode);
+$save = $con->prepare("INSERT INTO t_pemilih(nim, periode) VALUES(?,?)") or die($con->error);
+$save->bind_param('ss', $_SESSION['mahasiswa'], $periode);
 $save->execute();
 
 unset($_SESSION['mahasiswa']);

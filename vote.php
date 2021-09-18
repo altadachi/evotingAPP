@@ -38,8 +38,9 @@ if(!isset($_SESSION['mahasiswa'])) {
         if ($sql->num_rows() > 0) {
             $numb = $sql->num_rows();
             echo '<div class="text-center" style="padding-top:20px;">
-                     <h2>Daftar Calon Ketua BEM Periode '.$periode.'</h2>
+                     <h2>Daftar Calon '.$kategori.' Periode '.$periode.'</h2>
                   </div>
+                  <a href="logout.php">Kembali</a>
                   <hr />';
 
             echo '<div class="row">';
@@ -47,7 +48,7 @@ if(!isset($_SESSION['mahasiswa'])) {
             echo '<div class="col-md-10 col-md-offset-1">';
 
                for ($i = 1; $i <= $numb; $i++) {
-                  $sql->bind_result($id, $nama, $foto, $visi, $misi, $suara, $periode);
+                  $sql->bind_result($id, $nama, $foto, $kategori, $visi, $misi, $suara, $periode);
                   $sql->fetch();
 
     ?>    

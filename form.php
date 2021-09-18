@@ -1,13 +1,7 @@
 <?php defined('BASEPATH') or die("No Access Allowed");?>
 
 <h2>Selamat Datang di  Aplikasi E-Voting STMIK Pelita Nusantara </h2>
-<div class="row">
-    <div class="container">
-        <div class="container-slider">
-            <img src="#" class="img" alt="Slideshow 1" >
-            <img src="#" class="img" alt="Slideshow 2" >
-        </div>
-</div>
+
 
 <div class="col-md-6 form">
         <span class="info-login">Silahkan Login untuk dapat melakukan pemilihan</span>
@@ -17,6 +11,10 @@
             <div class="form-group">
                 <label>Masukkan NIM :</label>
                 <input type="number" class="form-control" placeholder="NIM" required="NIM" name="nim"/>
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="text" class="form-control" placeholder="password" required="passw" name="passw"/>
             </div>
             <br />
             <div class="row">

@@ -1,6 +1,6 @@
 <?php
-if(!isset($_SESSION['id_admin'])) {
-   header('location: ../');
+if (!isset($_SESSION['id_admin'])) {
+    header('location: ../');
 }
 ?>
 <h3>Tambah Kandidat</h3>
@@ -8,7 +8,7 @@ if(!isset($_SESSION['id_admin'])) {
 <div class="row">
     <div class="col-md-8">
         <form action="./kandidat/simpan.php" method="post" enctype="multipart/form-data" class="form-horizontal">
-        
+
             <div class="form-group">
                 <label class="col-sm-3 control-label">Nama Kandidat</label>
                 <div class="col-md-6">
@@ -19,10 +19,18 @@ if(!isset($_SESSION['id_admin'])) {
             <div class="form-group">
                 <label class="col-sm-3 control-label">Foto Kandidat</label>
                 <div class="col-md-5">
-                    <input type="file" name="foto" class="form-control" required="Foto"/>
+                    <input type="file" name="foto" class="form-control" required="Foto" />
                 </div>
             </div>
-
+            <div class="form-group">
+                <label class="col-sm-3 control-label">Kategori</label>
+                <div class="col-md-5">
+                    <select id="kategori" name="kategori">
+                        <option value="Calon Ketua BEM">Calon Ketua BEM</option>
+                        <option value="Calon Dosen Terbaik">Calon Dosen Terbaik</option>
+                    </select>
+                </div>
+            </div>
             <div class="form-group">
                 <label class="col-sm-3 control-label">Visi</label>
                 <div class="col-md-8">
