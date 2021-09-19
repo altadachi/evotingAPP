@@ -65,21 +65,15 @@ if(isset($_POST['submit'])) {
   <!-- Theme style -->
   <link rel="stylesheet" href="../assets/css/AdminLTE.min.css">
 
-  <!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->
-  <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
-  <!--[if lt IE 9]>
-  <script src="https://oss.maxcdn.com/html5shiv/3.7.3/html5shiv.min.js"></script>
-  <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
-  <![endif]-->
 </head>
-<body class="hold-transition login-page">
+<body class="hold-transition login-page" style="background-color: #D6EAF8 ;">
 <div class="login-box">
   <div class="login-logo">
     <a href="./"><b>Admin</b> E-Voting</a>
   </div>
   <!-- /.login-logo -->
   <div class="login-box-body">
-    <h3 class="login-box-msg">Please Sign in</h3>
+    <h3 class="login-box-msg">STMIK Pelita Nusantara</h3>
 
     <form action="" method="post">
       <div class="form-group has-feedback">
@@ -95,7 +89,11 @@ if(isset($_POST['submit'])) {
       <div class="row">
         <!-- /.col -->
         <div class="col-xs-4">
-          <button type="submit" name="submit" value="submit" class="btn btn-primary btn-block btn-flat">Sign In</button>
+          <button type="submit" name="submit" value="submit" class="btn btn-primary btn-block btn-flat">Masuk</button>
+
+        </div>
+        <div class="col-xs-4">
+          <a class="btn btn-danger btn-block btn-flat" href="../index.php">Kembali</a>
         </div>
         <!-- /.col -->
       </div>
