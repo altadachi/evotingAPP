@@ -7,6 +7,7 @@ if (isset($_SESSION['mahasiswa'])) {
 }
 
 
+
 include('include/functions.php');
 
 Home();
@@ -48,6 +49,8 @@ Home();
 </head>
 
 <body>
+
+
     <!-- ======= Header ======= -->
     <header id="header" class="header fixed-top">
         <div class="container-fluid container-xl d-flex align-items-center justify-content-between">
@@ -92,6 +95,9 @@ Home();
                 </div>
             </div>
         </div>
+
+
+ 
 
     </section><!-- End Hero -->
 
@@ -228,97 +234,72 @@ Home();
 
                 <div class="row gy-4">
 
-                    <div class="col-md-3 col-md-6 d-flex align-items-stretch" data-aos="fade-up" data-aos-delay="100">
+                    <div class="col-md-3 figure-img img-fluid rounded" data-aos="fade-up" data-aos-delay="100">
                         <div class="member">
                             <div class="member-img">
-                                <img src="assets/img/team/team-1.jpg" class="img-fluid" alt="">
-                                <div class="social">
-                                    <a href=""><i class="bi bi-twitter"></i></a>
-                                    <a href=""><i class="bi bi-facebook"></i></a>
-                                    <a href=""><i class="bi bi-instagram"></i></a>
-                                    <a href=""><i class="bi bi-linkedin"></i></a>
-                                </div>
+                                <img src="assets/img/team/saqinah.jpeg" class="img-fluid" alt="">
+                          
                             </div>
                             <div class="member-info">
-                                <h4>Walter White</h4>
-                                <span>Chief Executive Officer</span>
-                                <p>Velit aut quia fugit et et. Dolorum ea voluptate vel tempore tenetur ipsa quae aut. Ipsum exercitationem iure minima enim corporis et voluptate.</p>
+                                <h4>Saqinah Aulia</h4>
+                                <span>Ketua Project</span>
+                                <p>Nim : 180121170<br>Mahasiswa STMIK Pelita Nusantara<br>7.3 TI Karyawan semester 7</p>
                             </div>
                         </div>
                     </div>
 
-                    <div class="col-md-3 col-md-6 d-flex align-items-stretch" data-aos="fade-up" data-aos-delay="200">
+                    <div class="col-md-2 figure-img img-fluid rounded" data-aos="fade-up" data-aos-delay="200">
                         <div class="member">
                             <div class="member-img">
-                                <img src="assets/img/team/team-2.jpg" class="img-fluid" alt="">
-                                <div class="social">
-                                    <a href=""><i class="bi bi-twitter"></i></a>
-                                    <a href=""><i class="bi bi-facebook"></i></a>
-                                    <a href=""><i class="bi bi-instagram"></i></a>
-                                    <a href=""><i class="bi bi-linkedin"></i></a>
-                                </div>
+                                <img src="assets/img/team/rio.jpeg" class="img-fluid" alt="">
+                           
                             </div>
                             <div class="member-info">
-                                <h4>Sarah Jhonson</h4>
-                                <span>Product Manager</span>
-                                <p>Quo esse repellendus quia id. Est eum et accusantium pariatur fugit nihil minima suscipit corporis. Voluptate sed quas reiciendis animi neque sapiente.</p>
+                                <h4>Rio Ramadhani</h4>
+                                <span>Wakil Ketua</span>
+                                <p>Nim : 180121198<br>Mahasiswa STMIK Pelita Nusantara<br>7.3 TI Karyawan semester 7</p>
                             </div>
                         </div>
                     </div>
 
-                    <div class="col-md-3 col-md-6 d-flex align-items-stretch" data-aos="fade-up" data-aos-delay="300">
+                    <div class="col-md-3 figure-img img-fluid rounded" data-aos="fade-up" data-aos-delay="300">
                         <div class="member">
                             <div class="member-img">
-                                <img src="assets/img/team/team-3.jpg" class="img-fluid" alt="">
-                                <div class="social">
-                                    <a href=""><i class="bi bi-twitter"></i></a>
-                                    <a href=""><i class="bi bi-facebook"></i></a>
-                                    <a href=""><i class="bi bi-instagram"></i></a>
-                                    <a href=""><i class="bi bi-linkedin"></i></a>
-                                </div>
+                                <img src="assets/img/team/putri.jpeg" class="img-fluid" alt="">
+                            
                             </div>
                             <div class="member-info">
-                                <h4>William Anderson</h4>
-                                <span>CTO</span>
-                                <p>Vero omnis enim consequatur. Voluptas consectetur unde qui molestiae deserunt. Voluptates enim aut architecto porro aspernatur molestiae modi.</p>
+                                <h4>Putri Anisa</h4>
+                                <span>Sekretaris Project</span>
+                                <p>Nim : 180121190<br>Mahasiswa STMIK Pelita Nusantara<br>7.3 TI Karyawan semester 7</p>
                             </div>
                         </div>
                     </div>
 
-                    <div class="col-lg-3 col-md-6 d-flex align-items-stretch" data-aos="fade-up" data-aos-delay="400">
+                    <div class="col-md-2 figure-img img-fluid rounded" data-aos="fade-up" data-aos-delay="400">
                         <div class="member">
                             <div class="member-img">
-                                <img src="assets/img/team/team-4.jpg" class="img-fluid" alt="">
-                                <div class="social">
-                                    <a href=""><i class="bi bi-twitter"></i></a>
-                                    <a href=""><i class="bi bi-facebook"></i></a>
-                                    <a href=""><i class="bi bi-instagram"></i></a>
-                                    <a href=""><i class="bi bi-linkedin"></i></a>
-                                </div>
+                                <img src="assets/img/team/cindy.jpeg" class="img-fluid" alt="">
+                            
                             </div>
                             <div class="member-info">
-                                <h4>Amanda Jepson</h4>
-                                <span>Accountant</span>
-                                <p>Rerum voluptate non adipisci animi distinctio et deserunt amet voluptas. Quia aut aliquid doloremque ut possimus ipsum officia.</p>
+                                <h4>Cindy Yulianita Nainggolan</h4>
+                                <span>Anggota</span>
+                                <p>Nim : 180121197<br>Mahasiswa STMIK Pelita Nusantara<br>7.3 TI Karyawan semester 7</p>
                             </div>
                         </div>
                     </div>
 
-                    <div class="col-lg-3 col-md-6 d-flex align-items-stretch" data-aos="fade-up" data-aos-delay="400">
+                    <div class="col-md-2 figure-img img-fluid rounded" data-aos="fade-up" data-aos-delay="400">
                         <div class="member">
                             <div class="member-img">
-                                <img src="assets/img/team/team-4.jpg" class="img-fluid" alt="">
-                                <div class="social">
-                                    <a href=""><i class="bi bi-twitter"></i></a>
-                                    <a href=""><i class="bi bi-facebook"></i></a>
-                                    <a href=""><i class="bi bi-instagram"></i></a>
-                                    <a href=""><i class="bi bi-linkedin"></i></a>
-                                </div>
+                                <img src="assets/img/team/alta.jpg" class="img-fluid" alt="">
+                              
                             </div>
                             <div class="member-info">
-                                <h4>Amanda Jepson</h4>
-                                <span>Accountant</span>
-                                <p>Rerum voluptate non adipisci animi distinctio et deserunt amet voluptas. Quia aut aliquid doloremque ut possimus ipsum officia.</p>
+                                <h4>Muhaltatin Jabaarsyah Dachi</h4>
+                                <span>Anggota</span>
+                                <p>Nim : 180121246<br>Mahasiswa STMIK Pelita Nusantara<br>7.4 TI Karyawan semester 7</p>
                             </div>
                         </div>
                     </div>
@@ -332,7 +313,7 @@ Home();
 
 
     </main>
-
+    
 
     <!-- ======= Footer ======= -->
     <footer id="footer" class="footer">
@@ -366,6 +347,9 @@ Home();
 
     <!-- Template Main JS File -->
     <script src="assets/public/assets/js/main.js"></script>
+
+
+
 
 </body>
 

@@ -25,5 +25,5 @@ $save->execute();
 
 unset($_SESSION['mahasiswa']);
 
-header('location:./index.php?page=thanks');
+header('location:thanks.php');
 ?>
