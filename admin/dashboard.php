@@ -20,6 +20,7 @@ include('../include/connection.php');
     <link rel="stylesheet" href="../assets/font-awesome/css/font-awesome.min.css">
     <link rel="stylesheet" href="../assets/css/AdminLTE.min.css">
     <link rel="stylesheet" href="../assets/css/skins/_all-skins.min.css">
+    <script src="../assets/js/Chart.js"></script>
     <style>
       .box {
         padding: 30px;
@@ -101,6 +102,9 @@ include('../include/connection.php');
             <li <?php if (isset($_GET['page']) && $_GET['page'] == 'perolehan') { echo 'class="active"'; } ?>>
                 <a href="?page=perolehan"><i class="fa fa-bar-chart"></i> <span>Perolehan</span></a>
             </li>
+            <li <?php if (isset($_GET['page']) && $_GET['page'] == 'view_pilih') { echo 'class="active"'; } ?>>
+                <a href="?page=view_pilih"><i class="fa fa-bar-chart"></i> <span>Lihat Pemilih</span></a>
+            </li>
           </ul>
         </section>
         <!-- /.sidebar -->
@@ -161,6 +165,9 @@ include('../include/connection.php');
                             unset($_SESSION['user']);
 
                             header('location:./');
+                            break;
+                        case 'view_pilih':
+                           include('./view_pilih.php');
                             break;
                         default:
                             include('./welcome.php');

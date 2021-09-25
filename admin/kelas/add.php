@@ -29,7 +29,7 @@ if (mysqli_num_rows($id) > 0) {
    $get        = (intval(substr($key['id_kelas'], 1))) + 1;
    $id_kelas   = "PENUSA".sprintf("%02d", $get);
 } else {
-   $id_kelas = 'PENUSA01';
+   $id_kelas = '01';
 }
 
 ?>
