@@ -130,71 +130,68 @@
 </div>
 
 <div>
-<div style="width: 800px;margin: 0px auto;">
-		<canvas id="myChart"></canvas>
-	</div>
+   <canvas id="myChart" style="width:100%;max-width:600px"></canvas>
 
    <script>
-	var ctx = document.getElementById("myChart").getContext('2d');
-	var myChart = new Chart(ctx, {
-		type: 'bar',
-		data: {
-			labels: [
-            <?php 
-               $data = mysqli_query($con,"select * from mahasiswa");
-               while ($data = mysqli_fetch_array($sql)){  
-               ?>
-"<?php echo $data['nama_calon']; ?>"
-<?php
-               }
+      // var xValues = ["Italy", "France", "Spain", "USA", "Argentina"];
+      // var yValues = [55, 49, 44, 24, 15];
+      var barColors = ["red", "green", "blue", "orange", "brown"];
 
-?>
-         ],
-			datasets: [{
-				label: '',
-				data: [
-				<?php 
-				$jumlah_teknik = mysqli_query($koneksi,"select * from mahasiswa where fakultas='teknik'");
-				echo mysqli_num_rows($jumlah_teknik);
-				?>, 
-				<?php 
-				$jumlah_ekonomi = mysqli_query($koneksi,"select * from mahasiswa where fakultas='ekonomi'");
-				echo mysqli_num_rows($jumlah_ekonomi);
-				?>, 
-				<?php 
-				$jumlah_fisip = mysqli_query($koneksi,"select * from mahasiswa where fakultas='fisip'");
-				echo mysqli_num_rows($jumlah_fisip);
-				?>, 
-				<?php 
-				$jumlah_pertanian = mysqli_query($koneksi,"select * from mahasiswa where fakultas='pertanian'");
-				echo mysqli_num_rows($jumlah_pertanian);
-				?>
-				],
-				backgroundColor: [
-				'rgba(255, 99, 132, 0.2)',
-				'rgba(54, 162, 235, 0.2)',
-				'rgba(255, 206, 86, 0.2)',
-				'rgba(75, 192, 192, 0.2)'
-				],
-				borderColor: [
-				'rgba(255,99,132,1)',
-				'rgba(54, 162, 235, 1)',
-				'rgba(255, 206, 86, 1)',
-				'rgba(75, 192, 192, 1)'
-				],
-				borderWidth: 1
-			}]
-		},
-		options: {
-			scales: {
-				yAxes: [{
-					ticks: {
-						beginAtZero:true
-					}
-				}]
-			}
-		}
-	});
-</script>
+      <?php
+      $sql = mysqli_query($con, "SELECT * FROM t_kandidat WHERE kategori ='Calon Dosen Terbaik' ");
+
+      if (mysqli_num_rows($sql) > 0) {
+         $xValues = array();
+         $yValues = array();
+         $i = 1;
+         while ($data = mysqli_fetch_array($sql)) {
+            $xValues[] = $data['nama_calon'];
+            $yValues[] = $data['suara'];
+         }
+      }
+
+      ?>
+
+      var xValues = <?php echo json_encode($xValues); ?>;
+      var yValues = <?php echo json_encode($yValues); ?>;
+
+      new Chart("myChart", {
+         type: "bar",
+         data: {
+            labels: xValues,
+            datasets: [{
+               backgroundColor: barColors,
+               data: yValues
+            }]
+         },
+         options: {
+            responsif: true,
+
+            scales: {
+               yAxes: [{
+                  ticks: {
+                     beginAtZero: true,
+                     min: 0
+                  }
+
+               }],
+               beginAtZero: true
+            },
+            legend: {
+               display: false
+
+
+
+            },
+            title: {
+               display: true,
+               text: "Perolahan Suara calon dosen terbaik"
+            }
+         }
+      });
+   </script>
+
 </div>
 
+
+</div>

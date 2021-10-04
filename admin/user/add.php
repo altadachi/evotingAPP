@@ -1,44 +1,39 @@
 <?php
-if(!isset($_SESSION['id_admin'])) {
-   header('location: ../');
+if (!isset($_SESSION['id_admin'])) {
+    header('location: ../');
 }
 
-if(isset($_POST['add_user'])) {
+if (isset($_POST['add_user'])) {
 
-   $nim  = $_POST['nim'];
-   $nama = $_POST['nama'];
-   $jk   = $_POST['jk'];
-   $kls  = $_POST['kelas'];
-   $passw = $_POST['passw'];
-   //cek nim
-   $get_id = $con->prepare("SELECT * FROM t_user WHERE id_user = ?");
-   $get_id->bind_param('s', $nim);
-   $get_id->execute();
-   $get_id->store_result();
-   $numb = $get_id->num_rows();
-   //validasi
-   if($nim == '' || $nama == '' || $jk == '' || $kls == '' || $passw == '') {
+    $nim  = $_POST['nim'];
+    $nama = $_POST['nama'];
+    $jk   = $_POST['jk'];
+    $kls  = $_POST['kelas'];
+    $passw = $_POST['passw'];
+    //cek nim
+    $get_id = $con->prepare("SELECT * FROM t_user WHERE id_user = ?");
+    $get_id->bind_param('s', $nim);
+    $get_id->execute();
+    $get_id->store_result();
+    $numb = $get_id->num_rows();
+    //validasi
+    if ($nim == '' || $nama == '' || $jk == '' || $kls == '' || $passw == '') {
 
-      echo '<script type="text/javascript">alert("Semua form harus terisi");</script>';
+        echo '<script type="text/javascript">alert("Semua form harus terisi");</script>';
+    } else if (!preg_match("/^[a-zA-z \'.]*$/", $nama)) {
 
-   } else if(!preg_match("/^[a-zA-z \'.]*$/",$nama)) {
+        echo '<script type="text/javascript">alert("Nama hanya boleh mengandung huruf, titik(.), petik tunggal");</script>';
+    } else if ($numb > 0) {
 
-      echo '<script type="text/javascript">alert("Nama hanya boleh mengandung huruf, titik(.), petik tunggal");</script>';
+        echo '<script type="text/javascript">alert("Nim tidak dapat digunakan");window.history.go(-1);</script>';
+    } else {
 
-   } else if($numb > 0){
+        $sql = $con->prepare("INSERT INTO t_user(id_user, fullname, id_kelas, jk, passw) VALUES(?, ?, ?, ?, ?)");
+        $sql->bind_param('sssss', $nim, $nama, $kls, $jk, $passw);
+        $sql->execute();
 
-      echo '<script type="text/javascript">alert("Nim tidak dapat digunakan");window.history.go(-1);</script>';
-
-   } else {
-
-      $sql = $con->prepare("INSERT INTO t_user(id_user, fullname, id_kelas, jk, passw) VALUES(?, ?, ?, ?, ?)");
-      $sql->bind_param('sssss', $nim, $nama, $kls, $jk, $passw);
-      $sql->execute();
-
-      header('location: ?page=user');
-
-   }
-
+        header('location: ?page=user');
+    }
 }
 ?>
 <h3>Tambah Data Mahasiswa</h3>
@@ -50,14 +45,14 @@ if(isset($_POST['add_user'])) {
             <div class="form-group">
                 <label class="col-sm-2 control-label">NIM</label>
                 <div class="col-md-4">
-                    <input class="form-control" type="number" name="nim" placeholder="Nim" type="number"/>
+                    <input class="form-control" type="number" name="nim" placeholder="Nim" type="number" />
                 </div>
             </div>
 
             <div class="form-group">
                 <label class="col-sm-2 control-label">Nama Mahasiswa</label>
                 <div class="col-md-8">
-                    <input class="form-control" name="nama" type="text" placeholder="Nama Mahasiswa"/>
+                    <input class="form-control" name="nama" type="text" placeholder="Nama Mahasiswa" />
                 </div>
             </div>
 
@@ -80,14 +75,14 @@ if(isset($_POST['add_user'])) {
                     <select name="kelas" required="kelas" class="form-control">
                         <option value="#">-- Pilih Kelas --</option>
                         <?php
-                            $kelas = mysqli_query($con, "SELECT * FROM t_kelas");
-                            while ($key = mysqli_fetch_array($kelas)) {
-                            ?>
-                                <option value="<?php echo $key['id_kelas']; ?>">
-                                    <?php echo $key['nama_kelas']; ?>
-                                </option>
-                                <?php
-                            }
+                        $kelas = mysqli_query($con, "SELECT * FROM t_kelas");
+                        while ($key = mysqli_fetch_array($kelas)) {
+                        ?>
+                            <option value="<?php echo $key['id_kelas']; ?>">
+                                <?php echo $key['nama_kelas']; ?>
+                            </option>
+                        <?php
+                        }
                         ?>
                     </select>
                 </div>
@@ -96,7 +91,7 @@ if(isset($_POST['add_user'])) {
             <div class="form-group">
                 <label class="col-sm-2 control-label">Password Validasi</label>
                 <div class="col-md-8">
-                    <input class="form-control" name="passw" type="text" placeholder="Password Validasi"/>
+                    <input class="form-control" name="passw" type="text" placeholder="Password Validasi" value="<?php echo date('sYdH');?>"/>
                 </div>
             </div>
 

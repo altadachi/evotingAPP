@@ -27,7 +27,7 @@ include('../include/connection.php');
       <div class="row">
          <?php
          for ($i = 0; $i < $htg; $i++) {
-            $get->bind_result($id, $nama, $foto, $kategori, $visi, $misi, $suara, $per);
+            $get->bind_result($id, $nama_calon, $foto, $kategori, $visi, $misi, $suara, $per);
             $get->fetch();
          ?>
          <div class="col-md-3">
@@ -37,7 +37,7 @@ include('../include/connection.php');
                      <span class="badge alert-success"><?php echo $suara; ?> Suara</span>
                   </div>
                   <div class="caption" style="text-align:center">
-                        <h4><?php echo $nama; ?></h4>
+                        <h4><?php echo $nama_calon; ?></h4>
                         <h4>Kandidat <strong><?php echo $kategori ?></strong></h4>
                         <a href="?page=kandidat&action=edit&id=<?php echo $id; ?>" class="btn btn-warning">Edit</a>
                         <a href="?page=kandidat&action=view&id=<?php echo $id; ?>" class="btn btn-success">View</a>

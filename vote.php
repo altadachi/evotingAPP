@@ -53,8 +53,8 @@ if (!isset($_SESSION['mahasiswa'])) {
 
          <nav id="navbar" class="navbar">
             <ul>
-               <li><a class="nav-link scrollto" >[[ Selamat Datang ]] silahkan gunakan hak pilih kamu &nbsp;</a></li>
-               <li><button class="btn btn-danger navbar-btn"><?php echo "ID " . $_SESSION['mahasiswa']; ?></button></li>
+               <li><a class="nav-link scrollto">[[ Selamat Datang ]] silahkan gunakan hak pilih kamu &nbsp;</a></li>
+               <li><button class="btn btn-danger navbar-btn"><?php echo "Login Sebagai " . $_SESSION['fullname']; ?></button></li>
                <li><a class="getstarted scrollto btn-success" href="logout.php">log out</a></li>
 
 
@@ -71,7 +71,7 @@ if (!isset($_SESSION['mahasiswa'])) {
       <!-- ======= Blog Section ======= -->
 
       <section id="blog" class="team">
-         
+
          <div class="container">
             <?php
             require('./include/connection.php');
@@ -99,7 +99,7 @@ if (!isset($_SESSION['mahasiswa'])) {
 
                echo '<div class="row">';
 
-               echo '<div class="col-md-10 col-md-offset-1">';
+               // echo '<div class="col-md-12 col-lg-12">';
 
                for ($i = 1; $i <= $numb; $i++) {
                   $sql->bind_result($id, $nama, $foto, $kategori, $visi, $misi, $suara, $periode);
@@ -107,9 +107,9 @@ if (!isset($_SESSION['mahasiswa'])) {
 
             ?>
 
-                  <div class="col-md-8">
+                  <div class="col-md-4">
                     
-                        <div class="col-md-4 col-md-6 d-flex align-items-stretch" data-aos="fade-up" data-aos-delay="100">
+                        <div class="col-md-8  d-flex align-items-stretch" data-aos="fade-up" data-aos-delay="100">
                            <div class="member">
                               <div class="member-img">
 
@@ -130,7 +130,29 @@ if (!isset($_SESSION['mahasiswa'])) {
                   
                   </div>
 
-            <?php
+                
+
+                     
+
+                     <!--               
+
+                        <div class="col-md-3 figure-img img-fluid rounded" data-aos="fade-up" data-aos-delay="100">
+                           <div class="member">
+                              <div class="member-img">
+                                 <img src="assets/img/team/saqinah.jpeg" class="img-fluid" alt="">
+
+                              </div>
+                              <div class="member-info">
+                                 <h4>Saqinah Aulia</h4>
+                                 <span>Ketua Project</span>
+                                 <p>Nim : 180121170<br>Mahasiswa STMIK Pelita Nusantara<br>7.3 TI Karyawan semester 7</p>
+                              </div>
+                           </div>
+                        </div> -->
+
+
+
+                  <?php
                }
 
                echo '</div>';
@@ -143,11 +165,11 @@ if (!isset($_SESSION['mahasiswa'])) {
             }
 
             echo '</div>';
-            ?>
+                  ?>
 
 
 
-         </div>
+                     </div>
 
 
 

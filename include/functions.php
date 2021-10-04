@@ -31,10 +31,11 @@ function Home(){
             $sql->store_result();
     
             if ($sql->num_rows() > 0) {
-                $sql->bind_result($id, $user, $kelas, $jk, $pemilih, $passw);
+                $sql->bind_result($id, $fullname, $kelas, $jk, $pemilih, $passw);
                 $sql->fetch();
     
                 $_SESSION['mahasiswa'] = $id; 
+                $_SESSION['fullname'] = $fullname; 
     
                 header('location:./vote.php');
     

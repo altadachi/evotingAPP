@@ -27,7 +27,7 @@ $id = mysqli_query($con, "SELECT id_kelas FROM t_kelas ORDER BY id_kelas DESC LI
 if (mysqli_num_rows($id) > 0) {
    $key        = mysqli_fetch_array($id);
    $get        = (intval(substr($key['id_kelas'], 1))) + 1;
-   $id_kelas   = "PENUSA".sprintf("%02d", $get);
+   $id_kelas   = sprintf("%02d", $get);
 } else {
    $id_kelas = '01';
 }
