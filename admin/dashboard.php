@@ -42,6 +42,12 @@ include('../include/connection.php');
       bottom: 120px;
     }
   </style>
+
+<style>
+        @page {
+            size: A4
+        }
+    </style>
 </head>
 
 <body class="hold-transition skin-blue sidebar-mini">
@@ -68,6 +74,7 @@ include('../include/connection.php');
           <ul class="nav navbar-nav">
             <!-- User Account: style can be found in dropdown.less -->
             <li class="dropdown">
+            
               <a href="#" class="dropdown-toggle" data-toggle="dropdown">
                 <span class="hidden-xs"><i class="fa fa-user"></i> Administrator</span> &nbsp;<i class="fa fa-caret-down"></i>
               </a>

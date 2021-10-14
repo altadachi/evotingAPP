@@ -1,7 +1,10 @@
 
 <div class="welcome">
-   <h2>Selamat Datang di E - Voting</h2>
-   <p style="font-size:18px;">Anda login sebagai <strong><?php echo $_SESSION['user']; ?></strong> </p>
+   
+   <div class="alert alert-info">
+  <marquee behavior="" direction="">  <p style="font-size:20px;"><strong>Selamat Datang di Aplikasi E-Voting STMIK Pelita Nusantara ||</strong> [ Anda login sebagai <strong><?php echo $_SESSION['user']; ?> ]</strong> </p></marquee>
+</div>
+  
 </div>
 
 <?php

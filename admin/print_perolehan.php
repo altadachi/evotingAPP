@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -7,88 +8,162 @@
     <title>Document</title>
     <link rel="stylesheet" href="../assets/css/paper.css">
     <style>
-        @page { size: A4 }
-        th{
-            border: 1px black solid;
+        @page {
+            size: A4
         }
     </style>
+
 </head>
+
 <body>
 
-<a href="./print_page.php" target="_blank" class="btn btn-primary">PRINT</a>
 
-<div class="A4" id="print_all">
-    <table class="table table-striped table-condensed table-bordered table-hover">
-        <thead>
-            <tr>
-                <th style="text-align:left;">#</th>
-                <th style="text-align:center;">Foto</th>
-                <th style="text-align:left;">Nama Calon</th>
-                <th style="text-align:left;">Kategori</th>
-                <th style="text-align:center;">Perolehan Suara</th>
-                <th style="text-align:left">Periode</th>
+    <?php
+    require('../include/koneksi.php');
 
-            </tr>
-        </thead>
-        <tbody>
-            <?php
-            require('../include/connection.php');
+    //ambil total data kandidat
+    $kandidat = mysqli_query($con, "SELECT * From t_kandidat");
+    $jum_kand = mysqli_num_rows($kandidat);
 
-            if (isset($_GET['hlm'])) {
-                $hlm = $_GET['hlm'];
-                $no  = (5 * $hlm) - 4;
-            } else {
-                $hlm = 1;
-                $no  = 1;
-            }
-            $start  = ($hlm - 1) * 5;
+    //ambil total data user
+    $user = mysqli_query($con, "SELECT * From t_user");
+    $jum_user = mysqli_num_rows($user);
 
-            $sql = mysqli_query($con, "SELECT * FROM t_kandidat  LIMIT $start,10");
+    //ambil total data user
+    $pemilih = mysqli_query($con, "SELECT * From t_pemilih");
+    $jum_pemilih = mysqli_num_rows($pemilih);
 
-            if (mysqli_num_rows($sql) > 0) {
-
-                $i = 1;
-                while ($data = mysqli_fetch_array($sql)) {
-            ?>
-                    <tr>
-                        <td style="text-align:left;vertical-align:middle;">
-                            <?php echo $no++; ?>
-                        </td>
-                        <td align="center" style="width: 100px;">
-                            <img src="../assets/img/kandidat/<?php echo $data['foto']; ?>" style="width:70%">
-
-                        </td>
-                        <td style="padding-left:25px;vertical-align:middle;">
-                            <?php echo $data['nama_calon']; ?>
-                        </td>
-                        <td style="text-align:left;vertical-align:middle;">
-                            <?php echo $data['kategori']; ?>
-                        </td>
-                        <td style="text-align:center;vertical-align:middle;">
-                            <?php echo $data['suara']; ?>
-                        </td>
-                        <td style="text-align:left;vertical-align:middle;">
-                            <?php echo $data['periode']; ?>
-                        </td>
+    //ambil total data kelas
+    $kelas = mysqli_query($con, "SELECT * From t_kelas");
+    $jum_kelas = mysqli_num_rows($kelas);
 
 
-                    </tr>
-            <?php
+    // $get_periode ="";
+    // $get_kategori = "";
+
+
+    $get_periode = $_POST['periode'];
+    $get_kategori = $_POST['kategori'];
+
+    ?>
+    <h1>Print Perolehan Suara</h1>
+    <div class="alert alert-success">
+        <marquee><h4><strong> Silahkan pilih periode dan kategori sebelum mencetak perolehan suara</strong></h4></marquee>
+    </div>
+    <form id="frm_perolehan" name="frm_perolehan" method="POST" action="./print_page.php" target="_blank">
+        <!-- <input type="text" name="periode"> -->
+        <div class="form-group row">
+            <div class="col-xs-3">
+
+                <select id="periode" class="form-control" name="periode">
+                    <option value="">-- Pilih Periode--</option>
+                    <?php
+                    for ($i = 21; $i < 40; $i++) {
+                        $k = $i + 1;
+                        echo '<option value="20' . $i . '/20' . $k . '"> 20' . $i . ' / 20' . $k . '</option>';
+                    }
+                    ?>
+                </select>
+            </div>
+
+            <div class="col-xs-3">
+                <select id="periode" class="form-control" name="kategori">
+                    <option value="">-- Pilih Kategori--</option>
+                    <option value="Calon Dosen Terbaik">Calon Dosen Terbaik</option>
+                    <option value="Calon Ketua BEM">Calon Ketua BEM</option>
+                </select>
+                <!-- <input type="submit" value="Filter"> -->
+            </div>
+
+            <button class="btn-get-started  align-items-center justify-content-center align-self-center" type="submit">CETAK</button>
+        </div>
+    </form>
+
+
+    <div class="A4" id="print_all">
+        <table class="table table-striped table-condensed table-bordered table-hover">
+            <thead>
+                <tr>
+                    <th style="text-align:left;">No</th>
+                    <th style="text-align:center;">Foto</th>
+                    <th style="text-align:left;">Nama Calon</th>
+                    <th style="text-align:left;">Kategori</th>
+                    <th style="text-align:center;">Perolehan Suara</th>
+                    <th style="text-align:left">Periode</th>
+
+                </tr>
+            </thead>
+            <tbody>
+                <?php
+
+                $tgl = $_GET['periode'];
+                $ktgr = $_GET['kategori'];
+
+                $where = array();
+                if ($tgl) $where[] = "periode = '" . $tgl . "'";
+                if ($ktgr) $where[] = "kategori = '" . $ktgr . "'";
+
+                $where_clause = "";
+                if (!empty($where)) $where_clause = " where " . implode(' and ', $where);
+
+                if ($_POST['periode'] && $_POST['kategori']) {
+                    if (!empty($_POST['periode']) && !empty($_POST['periode'])) {
+                        echo '<script>
+      window.location.href = "print_page.php?page=print&periode=' . $_POST['periode'] . '&kategori=' . $_POST['kategori'] . '"
+      </script>';
+                    }
                 }
-            } else {
 
-                echo "<tr>
+                $sql_filter = "SELECT * FROM t_kandidat $where_clause ";
+
+                // echo $sql_filter; die();
+                $sql = mysqli_query($con, $sql_filter);
+
+                if (mysqli_num_rows($sql) > 0) {
+
+                    $no = 1;
+                    while ($data = mysqli_fetch_array($sql)) {
+                ?>
+                        <tr>
+                            <td style="text-align:left;vertical-align:middle;">
+                                <?php echo $no++; ?>
+                            </td>
+                            <td align="center" style="width: 100px;">
+                                <img src="../assets/img/kandidat/<?php echo $data['foto']; ?>" style="width:70%">
+
+                            </td>
+                            <td style="padding-left:25px;vertical-align:middle;">
+                                <?php echo $data['nama_calon']; ?>
+                            </td>
+                            <td style="text-align:left;vertical-align:middle;">
+                                <?php echo $data['kategori']; ?>
+                            </td>
+                            <td style="text-align:center;vertical-align:middle;">
+                                <?php echo $data['suara']; ?>
+                            </td>
+                            <td style="text-align:left;vertical-align:middle;">
+                                <?php echo $data['periode']; ?>
+                            </td>
+
+
+                        </tr>
+                <?php
+                    }
+                } else {
+
+                    echo "<tr>
                               <td colspan='5' style='text-align:center;'><h4>Belum ada data</h4></td>
                         </tr>";
-            }
-            ?>
-        </tbody>
-    </table>
+                }
+                ?>
+            </tbody>
+        </table>
 
-</div>
+    </div>
 
 
 
 
 </body>
+
 </html>
