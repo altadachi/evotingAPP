@@ -74,7 +74,7 @@
             $hlmn = $hlm - 1;
       ?>
             <li class="waves-effect">
-               <a href="?page=user&hlm=<?php  echo $hlmn; ?>">
+               <a href="?page=view_pilih&hlm=<?php  echo $hlmn; ?>">
                   <i class='fa fa-caret-left'></i> Prev
                </a>
             </li>
@@ -88,7 +88,7 @@
          for ($i = 1; $i <= $total ; $i++) { //start for
       ?>
             <li <?php if ($hlm != $i) { echo 'class="waves-effect"'; } else { echo 'class="active"'; } ?>>
-               <a href="?page=user&hlm=<?php  echo $i; ?>">
+               <a href="?page=view_pilih&hlm=<?php  echo $i; ?>">
                   <?php  echo $i; ?>
                </a>
             </li>
@@ -99,7 +99,7 @@
             $next = $hlm + 1;
          ?>
             <li class="waves-effect">
-               <a href="?page=user&hlm=<?php  echo $next; ?>">
+               <a href="?page=view_pilih&hlm=<?php  echo $next; ?>">
                   Next <i class='fa fa-caret-right'></i>
                </a>
             </li>

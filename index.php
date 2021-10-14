@@ -12,6 +12,8 @@ include('include/functions.php');
 
 Home();
 
+// grafikpie(); 
+
 ?>
 
 <!DOCTYPE html>
@@ -22,6 +24,8 @@ Home();
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <link href="/assets/img/logo-penusa.png" rel="icon">
+    <link href="/assets/public/assets/img/apple-touch-icon.png" rel="apple-touch-icon">
     <title>E-Voting STMIK PELITA NUSANTARA</title>
 
     <meta content="" name="description">
@@ -42,6 +46,8 @@ Home();
     <link href="assets/public/assets/vendor/remixicon/remixicon.css" rel="stylesheet">
     <link href="assets/public/assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
     <link href="assets/public/assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+    <script src="assets/js/Chart.js"></script>
+
 
     <!-- Template Main CSS File -->
     <link href="assets/public/assets/css/style.css" rel="stylesheet">
@@ -65,6 +71,7 @@ Home();
                     <li><a class="nav-link scrollto active" href="#hero">Home</a></li>
                     <li><a class="nav-link scrollto" href="#about">Layanan</a></li>
                     <li><a class="nav-link scrollto" href="#features">Info</a></li>
+                    <li><a class="nav-link scrollto" href="#grafik">Grafik Perolehan</a></li>
                     <li><a class="nav-link scrollto" href="#team">Team</a></li>
                     <li><a class="getstarted scrollto" href="admin/">Login Admin</a></li>
                 </ul>
@@ -97,7 +104,7 @@ Home();
         </div>
 
 
- 
+
 
     </section><!-- End Hero -->
 
@@ -201,10 +208,6 @@ Home();
                                     dengan internet. </p>
                             </div><!-- End Tab 1 Content -->
 
-
-
-
-
                         </div>
 
                     </div>
@@ -219,7 +222,39 @@ Home();
 
         </section><!-- End Services Section -->
 
+        <!---statistik section -->
+        <section id="grafik" class="grafik">
 
+            <div class="container" data-aos="fade-up">
+
+                <header class="section-header">
+
+                    <p>Grafik Perolehan Suara</p>
+
+                </header>
+
+                <div class="container">
+                    <div class="row">
+                        <div class="card">
+
+                            <?php include('grafikpie.php') ?>
+                        </div>
+                       
+
+                            <div class="text-center text-lg-start" style="margin-top: 10pt;">
+                            <center>
+                            
+                                <a href="detailgrafik.php" class="btn btn-outline-primary">Lihat Detail Grafik</a>
+                            </center>
+                            </div>
+                        
+
+                    </div>
+
+                </div>
+
+
+        </section><!-- End statistic Section -->
 
 
         <!-- ======= Team Section ======= -->
@@ -238,7 +273,7 @@ Home();
                         <div class="member">
                             <div class="member-img">
                                 <img src="assets/img/team/saqinah.jpeg" class="img-fluid" alt="">
-                          
+
                             </div>
                             <div class="member-info">
                                 <h4>Saqinah Aulia</h4>
@@ -252,7 +287,7 @@ Home();
                         <div class="member">
                             <div class="member-img">
                                 <img src="assets/img/team/rio.jpeg" class="img-fluid" alt="">
-                           
+
                             </div>
                             <div class="member-info">
                                 <h4>Rio Ramadhani</h4>
@@ -266,7 +301,7 @@ Home();
                         <div class="member">
                             <div class="member-img">
                                 <img src="assets/img/team/putri.jpeg" class="img-fluid" alt="">
-                            
+
                             </div>
                             <div class="member-info">
                                 <h4>Putri Anisa</h4>
@@ -280,7 +315,7 @@ Home();
                         <div class="member">
                             <div class="member-img">
                                 <img src="assets/img/team/cindy.jpeg" class="img-fluid" alt="">
-                            
+
                             </div>
                             <div class="member-info">
                                 <h4>Cindy Yulianita Nainggolan</h4>
@@ -294,7 +329,7 @@ Home();
                         <div class="member">
                             <div class="member-img">
                                 <img src="assets/img/team/alta.jpg" class="img-fluid" alt="">
-                              
+
                             </div>
                             <div class="member-info">
                                 <h4>Muhaltatin Jabaarsyah Dachi</h4>
@@ -313,7 +348,7 @@ Home();
 
 
     </main>
-    
+
 
     <!-- ======= Footer ======= -->
     <footer id="footer" class="footer">
@@ -344,9 +379,13 @@ Home();
     <script src="assets/public/assets/vendor/purecounter/purecounter.js"></script>
     <script src="assets/public/assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
     <script src="assets/public/assets/vendor/glightbox/js/glightbox.min.js"></script>
+    <!-- <script src="assets/js/Chart.js"></script> -->
 
     <!-- Template Main JS File -->
     <script src="assets/public/assets/js/main.js"></script>
+    <!-- jQuery 2.2.3 -->
+    <script src="assets/js/jquery-2.2.3.min.js"></script>
+
 
 
 

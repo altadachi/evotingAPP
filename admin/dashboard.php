@@ -15,6 +15,8 @@ include('../include/connection.php');
 <head>
   <meta charset="utf-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <link href="assets/img/logo-penusa.png" rel="icon">
+  <link href="assets/public/assets/img/apple-touch-icon.png" rel="apple-touch-icon">
   <title>E-Voting | Dashboard</title>
   <meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" name="viewport">
   <link rel="stylesheet" href="../assets/css/bootstrap.min.css">

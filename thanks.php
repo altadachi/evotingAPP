@@ -1,6 +1,8 @@
-<!-- <?php
-      // defined('BASEPATH') or die("No Access Allowed");
-      ?> -->
+<?php
+//   defined('BASEPATH') or die("No Access Allowed");
+
+// include ('include/koneksi.php');
+?>
 
 <!DOCTYPE html>
 <html lang="en">
@@ -33,6 +35,7 @@
 
     <!-- Template Main CSS File -->
     <link href="assets/public/assets/css/style.css" rel="stylesheet">
+    <script src="assets/js/Chart.js"></script>
 </head>
 
 <body>
@@ -69,16 +72,18 @@
                     <div data-aos="fade-up" data-aos-delay="600">
                         <div class="text-center text-lg-start">
                             <a href="./" class="btn-get-started scrollto d-inline-flex align-items-center justify-content-center align-self-center">
-                            <i class="bi bi-arrow-left"></i>
+                                <i class="bi bi-arrow-left"></i>
                                 <span>Kembali ke halaman utama</span>
                             </a>
                         </div>
                     </div>
                 </div>
                 <div class="col-lg-6 hero-img" data-aos="zoom-out" data-aos-delay="200">
-                    <img src="assets/img/logo-penusa.png" class="img-fluid" alt="">
+                    <!-- <img src="assets/img/logo-penusa.png" class="img-fluid" alt=""> -->
+                    <?php include ('grafikpie.php') ?>
                 </div>
             </div>
+            
         </div>
 
     </section><!-- End Hero -->
@@ -91,7 +96,7 @@
                 &copy; Copyright <strong><span>E-voting</span></strong>. STMIK Pelita Nusantara
             </div>
             <div class="credits">
-              
+
                 Designed by <a href="#">Kelompok 1</a>
             </div>
         </div>
@@ -121,5 +126,3 @@
    <p>Suara yang anda berikan menentukan masa depan kampus STMIK Pelita Nusantara</p>
    <a href="./" class="button alert large">Back to Home</a>
 </div> -->
-
-

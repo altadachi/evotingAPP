@@ -66,13 +66,14 @@ if (!isset($_SESSION['mahasiswa'])) {
    </header><!-- End Header -->
 
    <main id="main">
-      <br>
 
+    
       <!-- ======= Blog Section ======= -->
 
-      <section id="blog" class="team">
-
-         <div class="container">
+      <section id="blog" class="grafik ">
+      <hr />
+         <div class="container" style="margin-top: 20px;">
+<div class="card" style="box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19); border-radius: 10px; text-align: center; background-color: #3498DB; padding: 10px;">
             <?php
             require('./include/connection.php');
 
@@ -83,7 +84,7 @@ if (!isset($_SESSION['mahasiswa'])) {
 
 
 
-            $sql = $con->prepare("SELECT * FROM t_kandidat WHERE periode = ?") or die($con->error);
+            $sql = $con->prepare("SELECT * FROM t_kandidat WHERE periode = ? && kategori = 'Calon Dosen Terbaik'") or die($con->error);
             $sql->bind_param('s', $periode);
             $sql->execute();
             $sql->store_result();
@@ -91,13 +92,15 @@ if (!isset($_SESSION['mahasiswa'])) {
 
             if ($sql->num_rows() > 0) {
                $numb = $sql->num_rows();
-               echo '<div class="alert alert-primary" role="alert" ">
-           <h2>Daftar Calon  Pemilih Periode ' . $periode . '</h2>
+               echo '<div class="card" style="box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19); border-radius: 10px; text-align: center; background-color: #3498DB;
+               color: white;
+               padding: 10px;" ">
+           <h5>Daftar Calon  Pemilihan  Dosen Terbaik Periode ' . $periode . '</h5>
            </div>
            
            <hr />';
 
-               echo '<div class="row">';
+               echo '<div class="d-flex justify-content-center  mb-3">';
 
                // echo '<div class="col-md-12 col-lg-12">';
 
@@ -107,52 +110,27 @@ if (!isset($_SESSION['mahasiswa'])) {
 
             ?>
 
-                  <div class="col-md-4">
-                    
-                        <div class="col-md-8  d-flex align-items-stretch" data-aos="fade-up" data-aos-delay="100">
-                           <div class="member">
-                              <div class="member-img">
+                  <div class="card center" style="width:230px; margin-left:20px; border-radius:24px; box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);">
+                     <center>
+                        <img class="rounded-circle" src="./assets/img/kandidat/<?php echo $foto; ?>" alt="Card image" style="width:200px; height:200px; margin-top:10px; border-radius:24px">
 
-                                 <img src="./assets/img/kandidat/<?php echo $foto; ?>" class="img-fluid" alt="">
+                     </center>
 
-                                 <div class="caption">
-
-                                 </div>
-                              </div>
-                              <div class="member-info">
-                                 <h4 class="nama"><?php echo $nama; ?></h4>
-                                 <span><?php echo $kategori ?></span>
-                                 <a href="./detail.php?id=<?php echo $id; ?>" class="btn btn-warning btn-block">Lihat Visi Misi</a>
-                                 <a href="./submit.php?id=<?php echo $id; ?>&s=<?php echo $suara; ?>" class="btn btn-success btn-block">Beri Suara</a>
-                              </div>
-                           </div>
+                     <div class="card-body" style="text-align: center;">
+                        <p class="card-title"><b><?php echo $nama; ?></b></p>
+                        <p class="card-text"><?php echo $kategori ?></p>
+                        <div class="btn-group">
+                           <a href="./detail.php?id=<?php echo $id; ?>" class="btn btn-warning  btn-sm" role="button">Lihat Visi Misi</a>
+                           <a href="./submit.php?id=<?php echo $id; ?>&s=<?php echo $suara; ?>" class="btn btn-success  btn-sm" role="button">Beri Suara</a>
                         </div>
-                  
+                     </div>
                   </div>
 
-                
-
-                     
-
-                     <!--               
-
-                        <div class="col-md-3 figure-img img-fluid rounded" data-aos="fade-up" data-aos-delay="100">
-                           <div class="member">
-                              <div class="member-img">
-                                 <img src="assets/img/team/saqinah.jpeg" class="img-fluid" alt="">
-
-                              </div>
-                              <div class="member-info">
-                                 <h4>Saqinah Aulia</h4>
-                                 <span>Ketua Project</span>
-                                 <p>Nim : 180121170<br>Mahasiswa STMIK Pelita Nusantara<br>7.3 TI Karyawan semester 7</p>
-                              </div>
-                           </div>
-                        </div> -->
 
 
 
-                  <?php
+
+            <?php
                }
 
                echo '</div>';
@@ -165,12 +143,95 @@ if (!isset($_SESSION['mahasiswa'])) {
             }
 
             echo '</div>';
-                  ?>
+            ?>
 
 
 
+         </div>
+
+
+</div>
+      </section><!-- End Team Section -->
+      <hr>
+      <section id="blog" class="grafik">
+         <div class="container">
+            <div class="card" style="box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19); border-radius: 10px; text-align: center; background-color: #4CAF50; padding: 10px;">
+               <?php
+               require('./include/connection.php');
+
+               $thn      = date('Y');
+               $dpn      = date('Y') + 1;
+               $periode  = $thn . '/' . $dpn;
+               $kategori = $_POST['kategori'];
+
+
+
+               $sql = $con->prepare("SELECT * FROM t_kandidat WHERE periode = ? && kategori = 'Calon Ketua BEM'") or die($con->error);
+               $sql->bind_param('s', $periode);
+               $sql->execute();
+               $sql->store_result();
+
+
+               if ($sql->num_rows() > 0) {
+                  $numb = $sql->num_rows();
+                  echo '<div class="card" style="box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19); border-radius: 10px; text-align: center; background-color: #4CAF50;
+               color: white;
+               padding: 10px;" ">
+  <h5>Daftar Calon  Pemilihan  Ketua BEM Periode ' . $periode . '</h5>
+  </div>
+  
+  <hr />';
+
+                  echo '<div class="d-flex justify-content-center  mb-3">';
+
+                  // echo '<div class="col-md-12 col-lg-12">';
+
+                  for ($i = 1; $i <= $numb; $i++) {
+                     $sql->bind_result($id, $nama, $foto, $kategori, $visi, $misi, $suara, $periode);
+                     $sql->fetch();
+
+               ?>
+
+                     <div class="card center" style="width:230px; margin-left:20px; border-radius:24px; box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);">
+                        <center>
+                           <img class="rounded-circle" src="./assets/img/kandidat/<?php echo $foto; ?>" alt="Card image" style="width:200px; height:200px; margin-top:10px; border-radius:24px">
+
+                        </center>
+
+
+                        <div class="card-body" style="text-align: center;">
+                           <p class="card-title"><b><?php echo $nama; ?></b></p>
+                           <p class="card-text"><?php echo $kategori ?></p>
+                           <div class="btn-group">
+                              <a href="./detail.php?id=<?php echo $id; ?>" class="btn btn-warning  btn-sm" role="button">Lihat Visi Misi</a>
+                              <a href="./submit.php?id=<?php echo $id; ?>&s=<?php echo $suara; ?>" class="btn btn-success  btn-sm" role="button">Beri Suara</a>
+                           </div>
+                        </div>
                      </div>
 
+
+
+
+
+               <?php
+                  }
+
+                  echo '</div>';
+               } else {
+
+                  echo '<div class="callout warning">
+      <h2>Belum Ada Calon Ketua</h2>
+      <a href="logout.php">Kembali</a>
+      </div>';
+               }
+
+               echo '</div>';
+               ?>
+
+
+
+            </div>
+         </div>
 
 
       </section><!-- End Team Section -->
