@@ -70,10 +70,10 @@ if (isset($_POST['add_user'])) {
             </div>
 
             <div class="form-group">
-                <label class="col-sm-2 control-label">Kelas</label>
+                <label class="col-sm-2 control-label">Stambuk (Angkatan)</label>
                 <div class="col-md-6">
                     <select name="kelas" required="kelas" class="form-control">
-                        <option value="#">-- Pilih Kelas --</option>
+                        <option value="#">-- Pilih Stambuk --</option>
                         <?php
                         $kelas = mysqli_query($con, "SELECT * FROM t_kelas");
                         while ($key = mysqli_fetch_array($kelas)) {

@@ -120,7 +120,7 @@ include('../include/connection.php');
           <li <?php if (isset($_GET['page']) && $_GET['page'] == 'kelas') {
                 echo 'class="active"';
               } ?>>
-            <a href="?page=kelas"><i class="fa fa-university"></i> <span>Manajemen Kelas</span></a>
+            <a href="?page=kelas"><i class="fa fa-university"></i> <span>Manajemen Stambuk</span></a>
           </li>
           <li <?php if (isset($_GET['page']) && $_GET['page'] == 'perolehan') {
                 echo 'class="active"';

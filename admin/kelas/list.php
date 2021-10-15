@@ -4,10 +4,10 @@ if (!isset($_SESSION['id_admin'])) {
 }
 ?>
 <div class="col-md-9">
-   <h3>Daftar Kelas</h3>
+   <h3>Daftar Stambuk (Angkatan)</h3>
 </div>
 <div class="col-md-3" style="padding-top:10px;">
-   <a class="btn btn-primary" href="?page=kelas&action=tambah">Tambah Kelas</a>
+   <a class="btn btn-primary" href="?page=kelas&action=tambah">Tambah Stambuk</a>
 </div>
 <div style="clear:both"></div>
 <hr />
@@ -17,7 +17,7 @@ if (!isset($_SESSION['id_admin'])) {
          <thead>
             <tr>
                <th width="80px" style="text-align:center;">#</th>
-               <th style="text-align:center;">Nama Kelas</th>
+               <th style="text-align:center;">Stambuk (Angkatan)</th>
                <th width="150px" style="text-align:center;">Jumlah Mahasiswa</th>
                <th width="200px" style="text-align:center;">Opsi</th>
             </tr>
@@ -45,7 +45,7 @@ if (!isset($_SESSION['id_admin'])) {
                         <a href="?page=kelas&action=edit&id=<?php echo $data['id_kelas']; ?>" class="btn btn-warning btn-sm">
                            Edit
                         </a>
-                        <a href="?page=kelas&action=hapus&id=<?php echo $data['id_kelas']; ?>" onclick="return confirm('Yakin ingin menghapus kelas ini ?');" class="btn btn-danger btn-sm">
+                        <a href="?page=kelas&action=hapus&id=<?php echo $data['id_kelas']; ?>" onclick="return confirm('Yakin ingin menghapus Stambuk ini ?');" class="btn btn-danger btn-sm">
                            Hapus
                         </a>
                      </td>

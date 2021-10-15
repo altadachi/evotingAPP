@@ -18,7 +18,7 @@ if(!isset($_SESSION['id_admin'])) {
                   <tr>
                   <th style="text-align:left;">#</th>
                   <th style="text-align:left;">Nama Mahasiswa</th>
-                  <th style="text-align:left">Kelas</th>
+                  <th style="text-align:left">Stambuk (Angkatan)</th>
                   <th width="130px" style="text-align:left;">Jenis Kelamin</th>
                   <th style="text-align:left;">Password Validasi</th>
                   <th width="200px" style="text-align:center;">Opsi</th>

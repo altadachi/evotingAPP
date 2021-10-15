@@ -873,14 +873,14 @@ $jum_kelas = mysqli_num_rows($kelas);
 
    <div class="col-lg-4 col-6">
       <div class="panel panel-success" style=" box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);">
-         <div class="panel-heading">Daftar Kelas</div>
+         <div class="panel-heading">Daftar Stambuk (Angkatan)</div>
          <div class="panel-body">
             <div class="table-responsive">
                <table class="table table-striped">
                   <thead>
                      <tr>
                         <th width="80px" style="text-align:center;">#</th>
-                        <th style="text-align:center;">Nama Kelas</th>
+                        <th style="text-align:center;">Nama Stambuk (Angkatan)</th>
                         <th width="150px" style="text-align:center;">Jumlah Mahasiswa</th>
 
                      </tr>
