@@ -67,7 +67,7 @@
                </div>
             </form>
 
-            <div class="col-md-8 col-sm-12 A4" id="print_all">
+            <div class="A4" id="print_all">
                <table class="table table-striped table-condensed table-bordered table-hover">
                   <thead>
                      <tr>
@@ -197,7 +197,7 @@
          <div class="col-sm-6">
 
 
-            <canvas id="myChart" style="width:100%;"></canvas>
+            <canvas id="myChart" style="width:100%; max-width:800px;"></canvas>
             <script>
                var barColors = [
                   'rgba(255, 0, 0, 0.2)',
@@ -448,6 +448,7 @@
                      }]
                   },
                   options: {
+			legend:{ display:false },
                      title: {
                         display: true,
                         text: "Perolahan Suara <?php echo $ktgr; ?>"
