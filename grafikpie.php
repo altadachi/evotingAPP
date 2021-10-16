@@ -262,17 +262,17 @@
                         // display: true,
 
                     }]
-                },
+              },
                 options: {
-                    // legend: {
-                    //     display: false,
-                    //     labels: {
-                    //         fontColor: barColors
+                     legend: {
+                         display: false,
+                         labels: {
+                             fontColor: barColors
 
-                    //     }
-                    // },
+                         }
+                     },
                     title: {
-                        display: true,
+                        display: false,
                         text: "Hasil Perolehan Suara"
                     }
 

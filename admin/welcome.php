@@ -211,12 +211,12 @@ $jum_kelas = mysqli_num_rows($kelas);
 
 
 
-   <div class="col-lg-4 col-12">
+   <div class="col-lg-8 col-12">
       <div class="panel panel-warning" style=" box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);">
          <div class="panel-heading"> Grafik Perolehan</div>
          <div class="panel-body">
 
-            <canvas id="myChart" style="width:100%;max-width:600px"></canvas>
+            <canvas id="myChart" style="width:100%;"></canvas>
 
             <script>
                // var xValues = ["Italy", "France", "Spain", "USA", "Argentina"];
@@ -523,12 +523,12 @@ $jum_kelas = mysqli_num_rows($kelas);
 
    </div>
 
-   <div class="col-lg-4 col-12">
+   <div class="col-lg-8 col-12">
       <div class="panel panel-info" style=" box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);">
          <div class="panel-heading">Grafik Pie</div>
          <div class="panel-body">
 
-            <canvas id="myChartPie" style="width:100%;max-width:600px"></canvas>
+            <canvas id="myChartPie" style="width:100%;max-width:1000px"></canvas>
 
             <script>
                <?php
@@ -794,6 +794,9 @@ $jum_kelas = mysqli_num_rows($kelas);
                      }]
                   },
                   options: {
+		     legend:{
+			display:false,
+		     },
                      title: {
                         display: true,
                         text: "Perolahan Suara <?php echo $ktgr; ?>"

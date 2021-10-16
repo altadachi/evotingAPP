@@ -100,7 +100,7 @@ if (!isset($_SESSION['mahasiswa'])) {
            
            <hr />';
 
-               echo '<div class="d-flex justify-content-center  mb-3">';
+               echo '<div class="row mb-3">';
 
                // echo '<div class="col-md-12 col-lg-12">';
 
@@ -182,7 +182,7 @@ if (!isset($_SESSION['mahasiswa'])) {
   
   <hr />';
 
-                  echo '<div class="d-flex justify-content-center  mb-3">';
+                  echo '<div class="row  mb-3">';
 
                   // echo '<div class="col-md-12 col-lg-12">';
 

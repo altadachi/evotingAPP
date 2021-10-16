@@ -82,7 +82,7 @@ $jum_kelas = mysqli_num_rows($kelas);
     </header><!-- End Header -->
     <br>
     <br>
-    <section class="hero" style="margin-top: 10;">
+    <section class="" style="margin-top: 10;">
         <div class="container">
             <div class="col-lg-12 d-flex flex-column justify-content-center">
 
@@ -121,13 +121,13 @@ $jum_kelas = mysqli_num_rows($kelas);
 
 
         <div class="container" data-aos="fade-up">
-            <div class="row gx-0">
+            <div class="row">
 
-                <div class="col-lg-6 d-flex flex-column justify-content-center" data-aos="fade-up" data-aos-delay="200">
+                <div class="row" data-aos="fade-up" data-aos-delay="200">
 
 
 
-                    <canvas id="myChart" style="width:100%;max-width:600px"></canvas>
+                    <canvas id="myChart" style="width:100%, height:100%;"></canvas>
 
                     <script>
                         // var xValues = ["Italy", "France", "Spain", "USA", "Argentina"];
@@ -415,12 +415,7 @@ $jum_kelas = mysqli_num_rows($kelas);
                                     }],
                                     beginAtZero: true
                                 },
-                                legend: {
-                                    display: false
-
-
-
-                                },
+				           
                                 title: {
                                     display: true,
                                     text: "Perolahan Suara <?php echo $ktgr; ?> "
@@ -434,10 +429,10 @@ $jum_kelas = mysqli_num_rows($kelas);
 
 
 
-                <div class="col-lg-6 col-12">
+                <div class="col-lg-12">
 
 
-                    <canvas id="myChartPie" style="width:100%;max-width:800px"></canvas>
+                    <canvas id="myChartPie" style="width:100%;"></canvas>
 
                     <script>
                         <?php
@@ -704,7 +699,12 @@ $jum_kelas = mysqli_num_rows($kelas);
                                     data: yValues
                                 }]
                             },
+
                             options: {
+				legend:{
+				display:false,
+
+				},
                                 title: {
                                     display: true,
                                     text: "Perolahan Suara <?php echo $ktgr; ?>"
