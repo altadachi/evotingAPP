@@ -63,12 +63,36 @@ if (isset($_POST['submit'])) {
   <!-- <link rel="stylesheet" href="../assets/css/paper.cs"> -->
   <script src="../assets/js/Chart.js"></script>
   <!-- <script src="https://canvasjs.com/assets/script/canvasjs.min.js"></script> -->
-  <link rel="stylesheet" href="../assets/css/paper.css">
-  <style>
+  <link rel="stylesheet" href="../assets/css/paper.min.css">
+  <link rel="stylesheet" href="../assets/css/print.css">  
+<style>
     @page {
       size: A4
     }
   </style>
+
+<style>
+
+@media print {
+
+                tr.report-tr {
+                    page-break-inside:avoid;
+                    page-break-after:auto;
+                }
+
+                table.report-container {
+                    page-break-after:always;
+                    page-break-inside:auto
+                }
+                thead.report-header {
+                    display:table-header-group;
+                }
+                tfoot.report-footer {
+                    display:table-footer-group;
+                }
+            }
+
+</style> 
 
 
   <!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.5.0/Chart.min.js"></script> -->

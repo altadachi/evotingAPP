@@ -25,7 +25,10 @@ include('../include/connection.php');
   <link rel="stylesheet" href="../assets/css/skins/_all-skins.min.css">
   <!-- Ionicons -->
   <link rel="stylesheet" href="https://code.ionicframework.com/ionicons/2.0.1/css/ionicons.min.css">
-  <script src="../assets/js/Chart.js"></script>
+     <link rel="stylesheet" href="../assets/css/paper.min.css">
+    <link rel="stylesheet" href="../assets/css/print.css"> 
+
+<script src="../assets/js/Chart.js"></script>
   <style>
     .box {
       padding: 30px;
@@ -43,14 +46,40 @@ include('../include/connection.php');
     }
   </style>
 
-<style>
-        @page {
-            size: A4
-        }
+
+    <style>
+        @page { size: A4 }
+
     </style>
+
+<style>
+
+@media print {
+
+                tr.report-tr {
+                    page-break-inside:avoid;
+                    page-break-after:auto;
+                }
+
+                table.report-container {
+                    page-break-after:always;
+                    page-break-inside:auto
+                }
+                thead.report-header {
+                    display:table-header-group;
+                }
+                tfoot.report-footer {
+                    display:table-footer-group;
+                }
+            }
+
+</style> 
+
+
+
 </head>
 
-<body class="hold-transition skin-blue sidebar-mini">
+<body class="hold-transition skin-blue sidebar-mini A4">
   <div class="wrapper">
 
     <header class="main-header">

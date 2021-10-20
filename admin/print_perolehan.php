@@ -6,16 +6,40 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
-    <link rel="stylesheet" href="../assets/css/paper.css">
+    <link rel="stylesheet" href="../assets/css/paper.min.css">
+    <link rel="stylesheet" href="../assets/css/print.css">
     <style>
         @page {
             size: A4
         }
     </style>
 
+<style>
+
+@media print {
+
+                tr.report-tr {
+                    page-break-inside:avoid;
+                    page-break-after:auto;
+                }
+
+                table.report-container {
+                    page-break-after:always;
+                    page-break-inside:auto
+                }
+                thead.report-header {
+                    display:table-header-group;
+                }
+                tfoot.report-footer {
+                    display:table-footer-group;
+                }
+            }
+
+</style> 
+
 </head>
 
-<body>
+<body class="A4">
 
 
     <?php
