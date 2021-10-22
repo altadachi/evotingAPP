@@ -2,7 +2,8 @@
 
 Aplikasi E-vote STMIK Pelita Nusantara
 
-Project Kuliah
+LAPORAN TUGAS PROYEK
+SISTEM INFORMASI E-VOTING STMIK PELITA NUSANTARA tahun 2021
 
 database name : db_vote
 
