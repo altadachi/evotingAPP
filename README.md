@@ -4,4 +4,9 @@ Aplikasi E-vote STMIK Pelita Nusantara
 
 Project Kuliah
 
-database : db_vote
+database name : db_vote
+
+Fitur 
+- Print Report
+- Grafik
+- Responsif
